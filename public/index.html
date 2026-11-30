@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de chamados</title>
+<link rel="stylesheet" href="/style.css">
+<header><h1>Gerador de chamados</h1><p>Prepare o texto para colar no Service Desk.</p></header>
+<main>
+<section class="card" aria-labelledby="dados"><h2 id="dados">Dados do chamado</h2>
+<div class="mode"><button id="manual" type="button" aria-pressed="true">Preencher campos</button><button id="imageMode" type="button" aria-pressed="false">Usar print</button></div>
+<div id="print" class="print" hidden>
+<p><strong>Cole o print com Ctrl+V ou ⌘+V</strong></p>
+<button id="pick" type="button">Selecionar imagem</button>
+<input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+<img id="preview" alt="Prévia do print" hidden>
+<label>Chave da API da OpenAI<input id="apiKey" type="password" autocomplete="off" spellcheck="false"></label>
+<button id="generatePrint" type="button" class="primary" disabled>Gerar com IA</button>
+<p class="muted">Ao gerar com IA, o print é enviado à API da OpenAI.</p>
+<p id="ocrStatus" class="muted status" role="status"></p>
+</div>
+<form id="form">
+<div class="grid">
+<label>Pedido<input id="pedido" type="text"></label>
+<label>Agrupamento<input id="agrupamento" type="text"></label>
+<label>Solicitante<input id="solicitante" type="text"></label>
+<label>Loja<input id="loja" type="text"></label>
+</div>
+<label>Ação<textarea id="acao" rows="3"></textarea></label>
+<div class="actions"><button type="submit" class="primary">Gerar texto</button><button type="reset">Limpar</button></div>
+<p id="formStatus" class="muted status" role="status"></p>
+</form></section>
+<section class="card" aria-labelledby="saida"><h2 id="saida">Texto para o chamado</h2>
+<textarea id="result" aria-label="Texto para o chamado" placeholder="O texto gerado aparece aqui. Você poderá editá-lo antes de copiar."></textarea>
+<div class="actions"><button id="copy" type="button" class="primary" disabled>Copiar texto</button></div>
+<p id="copyStatus" class="muted status" role="status"></p></section>
+</main>
+<script src="/app.js" defer></script>
+</html>
